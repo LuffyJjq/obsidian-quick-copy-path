@@ -4,7 +4,7 @@
 	"version": "1.0.1",
 	"minAppVersion": "1.4.10",
 	"description": "Copy absolute filesystem paths of hovered, clicked, multi-selected, or active files and folders in File Explorer.",
-	"author": "LuffyJJQ",
-	"authorUrl": "https://github.com/LuffyJJQ",
+	"author": "jeymoss",
+	"authorUrl": "https://github.com/jeymoss",
 	"isDesktopOnly": true
 }

@@ -18,7 +18,7 @@
 		"file-explorer",
 		"clipboard"
 	],
-	"author": "LuffyJJQ <https://github.com/LuffyJJQ>",
+	"author": "jeymoss <https://github.com/jeymoss>",
 	"license": "MIT",
 	"devDependencies": {
 		"@types/node": "^22.20.1",
