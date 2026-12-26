@@ -22,6 +22,7 @@ npm install
 npm test
 npm run build
 OBSIDIAN_VAULT_DIR=/path/to/your/vault npm run deploy
+OBSIDIAN_VAULT=your-vault npm run test:e2e
 ```
 
 ---
