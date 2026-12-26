@@ -169,7 +169,7 @@ export function toSystemPaths(
 
 export function formatNotice(vaultPaths: readonly string[]): string {
 	if (vaultPaths.length === 1) {
-		return `Copied: ${vaultPaths[0]}`;
+		return `Copied path: ${vaultPaths[0]}`;
 	}
 	return `Copied ${vaultPaths.length} paths`;
 }

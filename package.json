@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-quick-copy-path",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Copy absolute filesystem paths of hovered, clicked, multi-selected, or active files and folders in File Explorer.",
 	"main": "main.js",
 	"type": "module",

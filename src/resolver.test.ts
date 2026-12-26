@@ -230,7 +230,9 @@ describe('toSystemPaths & formatNotice', () => {
 	});
 
 	it('formats concise notices for single and multiple paths', () => {
-		expect(formatNotice(['projects/alpha'])).toBe('Copied: projects/alpha');
+		expect(formatNotice(['projects/alpha'])).toBe(
+			'Copied path: projects/alpha',
+		);
 		expect(formatNotice(['projects/alpha', 'roadmap.md'])).toBe(
 			'Copied 2 paths',
 		);
