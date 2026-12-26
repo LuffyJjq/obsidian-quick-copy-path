@@ -131,6 +131,7 @@ describe('resolveTargetVaultPaths', () => {
 	it('follows priority: multi-select (pruned) > hovered > lastClicked > activeFile > activeExplorer', () => {
 		expect(
 			resolveTargetVaultPaths({
+				explorerActive: true,
 				selected: ['dir', 'dir/child.md', 'note.md'],
 				hovered: 'hover-dir',
 				lastClicked: 'click-dir',
@@ -141,6 +142,7 @@ describe('resolveTargetVaultPaths', () => {
 
 		expect(
 			resolveTargetVaultPaths({
+				explorerActive: true,
 				selected: [],
 				hovered: 'hover-dir',
 				lastClicked: 'click-dir',
@@ -151,6 +153,7 @@ describe('resolveTargetVaultPaths', () => {
 
 		expect(
 			resolveTargetVaultPaths({
+				explorerActive: true,
 				selected: [],
 				hovered: null,
 				lastClicked: 'click-dir',
@@ -161,6 +164,7 @@ describe('resolveTargetVaultPaths', () => {
 
 		expect(
 			resolveTargetVaultPaths({
+				explorerActive: false,
 				selected: [],
 				hovered: null,
 				lastClicked: null,
@@ -171,6 +175,7 @@ describe('resolveTargetVaultPaths', () => {
 
 		expect(
 			resolveTargetVaultPaths({
+				explorerActive: false,
 				selected: [],
 				hovered: null,
 				lastClicked: null,
@@ -181,6 +186,7 @@ describe('resolveTargetVaultPaths', () => {
 
 		expect(
 			resolveTargetVaultPaths({
+				explorerActive: false,
 				selected: [],
 				hovered: null,
 				lastClicked: null,
@@ -188,6 +194,30 @@ describe('resolveTargetVaultPaths', () => {
 				activeExplorer: null,
 			}),
 		).toEqual([]);
+	});
+
+	it('ignores stale explorer multi-select and lastClicked after clicking outside File Explorer', () => {
+		expect(
+			resolveTargetVaultPaths({
+				explorerActive: false,
+				selected: ['dir', 'note.md'],
+				hovered: null,
+				lastClicked: 'click-dir',
+				activeFile: 'open.md',
+				activeExplorer: 'active.md',
+			}),
+		).toEqual(['open.md']);
+
+		expect(
+			resolveTargetVaultPaths({
+				explorerActive: false,
+				selected: ['dir', 'note.md'],
+				hovered: 'hover-dir',
+				lastClicked: 'click-dir',
+				activeFile: 'open.md',
+				activeExplorer: 'active.md',
+			}),
+		).toEqual(['hover-dir']);
 	});
 });
 

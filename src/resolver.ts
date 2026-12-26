@@ -24,6 +24,7 @@ export interface ExplorerTreeLike {
 }
 
 export interface TargetCandidates {
+	explorerActive: boolean;
 	selected: readonly string[];
 	hovered: string | null;
 	lastClicked: string | null;
@@ -120,7 +121,8 @@ export function explorerPathFromTarget(
 
 /**
  * Target priority:
- * 1. File Explorer multi-select (pruned so selected folders do not expand children)
+ * 1. File Explorer multi-select (only while File Explorer is the active interaction target;
+ *    pruned so selected folders do not expand children)
  * 2. Hovered File Explorer item
  * 3. Most recently clicked File Explorer item (cleared on leaving File Explorer)
  * 4. Active open note
@@ -129,13 +131,15 @@ export function explorerPathFromTarget(
 export function resolveTargetVaultPaths(
 	candidates: TargetCandidates,
 ): string[] {
-	const selected = pruneDescendantPaths(candidates.selected);
-	if (selected.length > 0) {
-		return selected;
+	if (candidates.explorerActive) {
+		const selected = pruneDescendantPaths(candidates.selected);
+		if (selected.length > 0) {
+			return selected;
+		}
 	}
 	for (const single of [
 		candidates.hovered,
-		candidates.lastClicked,
+		candidates.explorerActive ? candidates.lastClicked : null,
 		candidates.activeFile,
 		candidates.activeExplorer,
 	]) {

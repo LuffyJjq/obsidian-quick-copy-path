@@ -9,6 +9,7 @@ import {
 
 import {
 	ACTIVE_PATH_SELECTOR,
+	FILE_EXPLORER_SELECTOR,
 	explorerPathFromTarget,
 	formatNotice,
 	pruneDescendantPaths,
@@ -22,6 +23,7 @@ import {
 } from './resolver';
 
 export default class QuickCopyPathPlugin extends Plugin {
+	private explorerActive = false;
 	private lastClickedExplorerPath: string | null = null;
 
 	onload(): void {
@@ -41,7 +43,13 @@ export default class QuickCopyPathPlugin extends Plugin {
 			(event: PointerEvent): void => {
 				const target =
 					event.target instanceof Element ? event.target : null;
-				this.lastClickedExplorerPath = explorerPathFromTarget(target);
+				const inExplorer =
+					target?.closest(FILE_EXPLORER_SELECTOR) !== null &&
+					target !== null;
+				this.explorerActive = inExplorer;
+				this.lastClickedExplorerPath = inExplorer
+					? explorerPathFromTarget(target)
+					: null;
 			},
 			{ capture: true },
 		);
@@ -50,7 +58,10 @@ export default class QuickCopyPathPlugin extends Plugin {
 			this.app.workspace.on(
 				'active-leaf-change',
 				(leaf: WorkspaceLeaf | null): void => {
-					if (leaf?.view.getViewType() !== 'file-explorer') {
+					const isExplorer =
+						leaf?.view.getViewType() === 'file-explorer';
+					this.explorerActive = isExplorer;
+					if (!isExplorer) {
 						this.lastClickedExplorerPath = null;
 					}
 				},
@@ -127,9 +138,12 @@ export default class QuickCopyPathPlugin extends Plugin {
 
 	private async copyCurrentTarget(): Promise<void> {
 		const vaultPaths = resolveTargetVaultPaths({
-			selected: this.getSelectedExplorerPaths(),
+			explorerActive: this.explorerActive,
+			selected: this.explorerActive ? this.getSelectedExplorerPaths() : [],
 			hovered: queryHoveredExplorerPath(document),
-			lastClicked: this.getValidLastClickedPath(),
+			lastClicked: this.explorerActive
+				? this.getValidLastClickedPath()
+				: null,
 			activeFile: this.app.workspace.getActiveFile()?.path ?? null,
 			activeExplorer:
 				queryExplorerPaths(document, ACTIVE_PATH_SELECTOR)[0] ?? null,
