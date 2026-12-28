@@ -1,10 +1,10 @@
 {
 	"id": "quick-copy-path",
 	"name": "Quick Copy Path",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"minAppVersion": "1.4.10",
 	"description": "Copy absolute filesystem paths of hovered, clicked, multi-selected, or active files and folders in File Explorer.",
-	"author": "jeymoss",
-	"authorUrl": "https://github.com/jeymoss",
+	"author": "LuffyJjq",
+	"authorUrl": "https://github.com/LuffyJjq",
 	"isDesktopOnly": true
 }
